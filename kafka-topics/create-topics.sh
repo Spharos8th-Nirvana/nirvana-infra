@@ -101,6 +101,7 @@ topic nirvana.temple.business-review-decided            # 5·6 → auth
 topic nirvana.temple.temple-upserted                    # 7   → member·booking·community
 topic nirvana.temple.temple-status-changed              # 19  → notification
 topic nirvana.temple.cancellation-policy-activated      # 27  → booking (이벤트 이름 [임의], 확정 대기)
+topic nirvana.temple.stamp-template-activated           #     → passport (스탬프)
 
 # ---------------------------------------------------------------
 # Program (수연) — program-temple develop OutboxTopics 기준
@@ -141,6 +142,12 @@ topic nirvana.media.media-lifecycle                     # 25·26 → media
 dlt nirvana.dlt.nirvana-media
 dlt nirvana.dlt.community-author-nickname
 dlt nirvana.dlt.community-review-eligibility
+
+# ---------------------------------------------------------------
+# Passport DLT (수연) — program-temple develop PassportDeadLetterTopicsConfig 기준
+# ---------------------------------------------------------------
+dlt nirvana.dlt.passport-booking-completion             # ← nirvana.booking.booking-lifecycle
+dlt nirvana.dlt.passport-stamp-template                 # ← nirvana.temple.stamp-template-activated
 
 # ---------------------------------------------------------------
 # Notification DLT (수연) — 소비 그룹 이름 = notification-<원천>
