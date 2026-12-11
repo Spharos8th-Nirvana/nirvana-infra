@@ -1,4 +1,4 @@
-# kafka/ — 토픽 추가 방법 (팀원용)
+# scripts/kafka/ — 토픽 추가 방법 (팀원용)
 
 브로커 토픽 자동 생성이 꺼져 있습니다. **`create-topics.sh` 에 없는 토픽은 발행이 실패합니다.**
 새 토픽은 아래 순서로 직접 만듭니다. 코드 배포보다 먼저 하세요.
@@ -46,7 +46,7 @@ git -C ~/nirvana-infra pull
 
 [DB 서버] 실행할 명령만 출력 (아무것도 안 바뀜)
 ```
-bash ~/nirvana-infra/kafka/create-topics.sh --dry-run
+bash ~/nirvana-infra/scripts/kafka/create-topics.sh --dry-run
 ```
 → `[dry-run] docker exec kafka-1 ...` 줄들. 내가 추가한 토픽 이름이 보이는지 확인.
 
@@ -54,7 +54,7 @@ bash ~/nirvana-infra/kafka/create-topics.sh --dry-run
 
 [DB 서버] 없는 토픽만 만든다 (있는 건 건너뜀, 여러 번 돌려도 안전)
 ```
-bash ~/nirvana-infra/kafka/create-topics.sh
+bash ~/nirvana-infra/scripts/kafka/create-topics.sh
 ```
 → 내 토픽에 `Created topic <이름>.` 다른 토픽은 출력 없음(이미 있음). 끝에 `완료.`
 
@@ -62,7 +62,7 @@ bash ~/nirvana-infra/kafka/create-topics.sh
 
 [DB 서버] 목록에 내 토픽이 있는지
 ```
-bash ~/nirvana-infra/kafka/create-topics.sh --list | grep <내 토픽 이름>
+bash ~/nirvana-infra/scripts/kafka/create-topics.sh --list | grep <내 토픽 이름>
 ```
 → 이름 한 줄. 안 나오면 5번 출력과 함께 수연에게.
 
